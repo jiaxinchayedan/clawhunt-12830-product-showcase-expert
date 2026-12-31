@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>可调臂台灯展示台 · 产品展示 · Visual Coding 3D 场景 · 专家</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --bg: #11141b;
+    --panel: #1b2130;
+    --line: #2f3848;
+    --card: #232a39;
+    --text: #f2f4f8;
+    --text-2: #b7c2d4;
+    --text-3: #93a0b5;
+    --accent: #4a86ff;
+    --accent-bg: #2f6fed;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: flex;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font: 14px/1.5 system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage { position: relative; flex: 1 1 auto; min-width: 0; }
+  #view { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; outline: none; }
+  #view.dragging { cursor: grabbing; }
+  #hint {
+    position: absolute; left: 20px; bottom: 16px;
+    padding: 6px 12px; border-radius: 999px;
+    background: rgba(17, 20, 27, .72); color: var(--text-3); font-size: 12px;
+    pointer-events: none;
+  }
+  #panel {
+    flex: 0 0 340px; width: 340px; height: 100%;
+    overflow-y: auto;
+    padding: 16px 24px 8px;
+    background: var(--panel);
+    border-left: 1px solid var(--line);
+  }
+  #panel h1 { margin: 0; font-size: 19px; font-weight: 650; letter-spacing: .02em; }
+  #panel .tag { margin: 2px 0 0; color: var(--text-3); font-size: 12px; }
+  #panel section { margin-top: 13px; }
+  #panel h2 { margin: 0 0 6px; font-size: 12px; font-weight: 600; color: var(--text-3); letter-spacing: .08em; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .pose-btn {
+    height: 32px; border-radius: 8px;
+    border: 1px solid var(--line); background: #252c3b;
+  }
+  .pose-btn:hover { border-color: #5b78b8; }
+  .pose-btn[aria-pressed="true"] { background: var(--accent-bg); border-color: var(--accent); }
+  .field { margin-bottom: 8px; }
+  .field:last-child { margin-bottom: 0; }
+  .field label { display: flex; justify-content: space-between; align-items: baseline; color: var(--text-2); }
+  .field output { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+  input[type=range] { display: block; width: 100%; margin: 4px 0 0; accent-color: var(--accent); }
+  .readouts { margin: 0; display: grid; gap: 5px; }
+  .readouts div {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 5px 12px; border-radius: 8px; background: var(--card);
+  }
+  .readouts dt { color: var(--text-2); }
+  .readouts dd { margin: 0; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .palette-btn {
+    display: grid; justify-items: center; gap: 5px;
+    padding: 8px 4px 6px; border-radius: 8px;
+    border: 1px solid var(--line); background: #252c3b; font-size: 13px;
+  }
+  .palette-btn:hover { border-color: #5b78b8; }
+  .palette-btn[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .swatches { display: flex; gap: 4px; }
+  .swatches i { width: 16px; height: 16px; border-radius: 50%; border: 1px solid #0c0f14; }
+  .status {
+    margin-top: 12px; display: flex; gap: 8px; align-items: baseline;
+    padding: 8px 12px; border-radius: 8px; background: var(--card);
+    color: var(--text-2); font-size: 13px;
+  }
+  .status strong { color: var(--text); font-weight: 600; }
+  .note { margin: 8px 0 0; color: var(--text-3); font-size: 12px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<main id="stage">
+  <canvas id="view" aria-label="可调臂台灯三维展示"></canvas>
+  <div id="hint">拖拽旋转 · 滚轮缩放</div>
+</main>
+
+<aside id="panel" aria-label="控制面板">
+  <header>
+    <h1>可调臂台灯展示台</h1>
+    <p class="tag">产品展示 · Visual Coding 3D 场景 · 专家</p>
+  </header>
+
+  <section>
+    <h2>姿态预设</h2>
+    <div id="poses" class="grid-2"></div>
+  </section>
+
+  <section>
+    <h2>关节</h2>
+    <div class="field">
+      <label for="shoulder">肩关节角 <output id="read-shoulder" for="shoulder">–</output></label>
+      <input id="shoulder" type="range" step="1">
+    </div>
+    <div class="field">
+      <label for="elbow">肘关节角 <output id="read-elbow" for="elbow">–</output></label>
+      <input id="elbow" type="range" step="1">
+    </div>
+  </section>
+
+  <section>
+    <h2>调光</h2>
+    <div class="field">
+      <label for="dim">调光 <output id="read-dim" for="dim">–</output></label>
+      <input id="dim" type="range" step="1">
+    </div>
+  </section>
+
+  <section>
+    <h2>读数</h2>
+    <dl class="readouts">
+      <div><dt>灯头高度</dt><dd id="read-height">–</dd></div>
+      <div><dt>照射半径</dt><dd id="read-radius">–</dd></div>
+      <div><dt>照度估计</dt><dd id="read-lux">–</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>配色</h2>
+    <div id="palettes" class="grid-3"></div>
+  </section>
+
+  <footer class="status">
+    <span>姿态</span><strong id="status-pose">–</strong>
+    <span>配色</span><strong id="status-palette">–</strong>
+  </footer>
+  <p class="note" id="formula-note"></p>
+</aside>
+
+<script src="vendor/three.min.js"></script>
+<script src="src/scene-data.js"></script>
+<script src="src/scene.js"></script>
+</body>
+</html>

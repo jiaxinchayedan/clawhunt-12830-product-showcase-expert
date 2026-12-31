@@ -1,0 +1,5 @@
+pose_id,name,shoulder_deg,elbow_deg,dim_pct,note
+reading,阅读,35,115,85,灯头压在书本上方，光斑集中
+drafting,绘图,45,110,95,灯头压低靠近图面，最亮
+night,夜灯,20,110,15,灯头抬高、调光压低，光斑大而暗
+display,陈列,0,95,50,下臂竖直、上臂平伸，橱窗陈列

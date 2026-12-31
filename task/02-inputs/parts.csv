@@ -1,0 +1,9 @@
+part_id,name,geometry,material_key,length_cm,width_cm,height_cm,radius_cm,note
+base,底座,CylinderGeometry,metal,2.0,,,9.2,压在展台上的配重圆盘，立柱从圆心穿过；length_cm 为圆盘厚度
+column,立柱,CylinderGeometry,metal,35.8,,,1.2,竖直立在底座上；length_cm 即立柱高（桌面到肩关节）
+lower_arm,下臂,BoxGeometry,metal,30.4,1.6,1.0,,肩关节到肘关节的臂杆；length_cm 即下臂长，width_cm/height_cm 为截面
+upper_arm,上臂,BoxGeometry,metal,26.4,1.4,0.9,,肘关节到灯头关节的臂杆；length_cm 即上臂长，width_cm/height_cm 为截面
+head,灯头,BoxGeometry,metal,10.8,3.2,2.4,,灯头关节前伸的悬臂灯头座，灯罩吊在它前端下方；length_cm 沿前伸方向
+shade,灯罩,LatheGeometry,shade,7.2,1.5,,6.04,锥形灯罩；length_cm 为关节到下沿的深度，width_cm 为顶口半径，radius_cm 为下沿半径
+knob,关节旋钮,TorusGeometry,accent,,0.55,,2.4,肩、肘两处旋钮（同一网格的两个实例）；radius_cm 为环半径，width_cm 为管半径
+stand,展台,LatheGeometry,stand,6.0,,,54.0,承托台灯的圆形展台；台面是高度零点，length_cm 为展台厚度
